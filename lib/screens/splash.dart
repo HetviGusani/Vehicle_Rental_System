@@ -214,7 +214,7 @@ class _SplashScreenState extends State<SplashScreen>
                         TextSpan(
                           text: "DRIVE",
                           style: TextStyle(
-                            color: Colors.grey,
+                            color: AppColors.tealBlue,
                             fontSize: 42,
                             fontWeight: FontWeight.bold,
                           ),

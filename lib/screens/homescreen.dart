@@ -19,28 +19,50 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Dashboard"),
+        title: const Text(
+          "Dashboard",
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        backgroundColor: AppColors.primary,
+        elevation: 0,
+
         actions: [
           PopupMenuButton<String>(
+            icon: const Icon(Icons.more_vert, color: Colors.white),
             position: PopupMenuPosition.under,
+
             onSelected: (value) {
-              if (value == "profile") {
-                print("Profile clicked");
-              } else if (value == "logout") {
-                print("Logout clicked");
+              if (value == "logout") {
+                _logout(context);
               }
             },
+
+            color: AppColors.cardBg, // popup background
+
             itemBuilder: (context) => [
               PopupMenuItem(
                 value: "logout",
                 child: Row(
                   children: [
-                    Icon(Icons.logout_outlined,size: 20,color: Colors.red,),
-                    SizedBox(width: 10,),
-                    Text("Logout",style: TextStyle(fontSize: 20,color: Colors.red),),
+                    Icon(
+                      Icons.logout_outlined,
+                      size: 20,
+                      color: Colors.red, // themed color
+                    ),
+                    const SizedBox(width: 10),
+                    Text(
+                      "Logout",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.red,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
                   ],
                 ),
-                onTap: () => _logout(context),
               ),
             ],
           ),

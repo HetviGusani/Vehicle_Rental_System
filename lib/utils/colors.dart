@@ -1,21 +1,43 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  // 🌈 Brand Colors (Same for Light & Dark)
-  static const Color primary = Color(0xFF2563EB); // Blue
-  static const Color accent = Color(0xFF06B6D4);  // Cyan
+  // Primary Shades (Dark to Light)
+  static const Color darkBlue = Color(0xFF0D1B5E);
+  static const Color navyBlue = Color(0xFF0E2F6D);
+  static const Color deepBlue = Color(0xFF0B3E66);
+  static const Color steelBlue = Color(0xFF135F7A);
+  static const Color oceanBlue = Color(0xFF167A8F);
+  static const Color tealBlue = Color(0xFF1A839B);
+  static const Color skyBlue = Color(0xFF166B91);
+  static const Color royalBlue = Color(0xFF0F4C81);
+  static const Color cyanBlue = Color(0xFF1783A6);
+  static const Color lightTeal = Color(0xFF1FA2B8);
 
-  // 🌞 Light Theme Colors
-  static const Color lightBackground = Color(0xFFFFFFFF);
-  static const Color lightSurface = Color(0xFFF8FAFC);
-  static const Color lightTextPrimary = Color(0xFF0F172A);
-  static const Color lightTextSecondary = Color(0xFF475569);
-  static const Color lightBorder = Color(0xFFE2E8F0);
+  // Main Theme Colors
+  static const Color primary = royalBlue;
+  static const Color secondary = tealBlue;
+  static const Color accent = lightTeal;
 
-  // 🌙 Dark Theme Colors
-  static const Color darkBackground = Color(0xFF0F172A);
-  static const Color darkSurface = Color(0xFF1E293B);
-  static const Color darkTextPrimary = Color(0xFFF1F5F9);
-  static const Color darkTextSecondary = Color(0xFF94A3B8);
-  static const Color darkBorder = Color(0xFF334155);
+  // Backgrounds
+  static const Color scaffoldBg = Color(0xFFF5F7FA);
+  static const Color cardBg = Colors.white;
+
+  // Text Colors
+  static const Color textPrimary = Color(0xFF0D1B5E);
+  static const Color textSecondary = Color(0xFF5A6B7B);
+  static const Color textLight = Colors.white;
+
+  // Gradient (from your palette)
+  static const LinearGradient mainGradient = LinearGradient(
+    colors: [
+      darkBlue,
+      deepBlue,
+      steelBlue,
+      oceanBlue,
+      tealBlue,
+      lightTeal,
+    ],
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+  );
 }
