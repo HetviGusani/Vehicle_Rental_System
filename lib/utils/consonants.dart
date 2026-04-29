@@ -1,0 +1,2 @@
+const String stripePublishableKey  = "pk_test_51TOtS7PLfdE4KjUno7ZxSdh1IyySFd3Rjww8cnpnGFN55qGePuYr6QBFlZqzB3tuM2C5B4VlcXsUm9hmv3I8T6Mc00jWOaGqJf";
+const String stripeSecretKey = "sk_test_51TOtS7PLfdE4KjUnfIJpuGhK5wA2KspM6G8fNq6SYPnxU2DJ9p9XRdgezljUGitE0458JHJepjvFOA93p9vDveem00E2XRj533";
