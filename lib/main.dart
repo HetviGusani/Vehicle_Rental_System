@@ -4,12 +4,9 @@ import 'package:vehicle/firebase_options.dart';
 import 'package:vehicle/screens/splash.dart';
 import 'package:vehicle/utils/theme.dart';
 
-void main() async{
-
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   runApp(const MyApp());
 }
@@ -22,12 +19,12 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
+      title: 'DriveHub',
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.system, // auto switch
+      themeMode: ThemeMode.system,
+      // auto switch
       home: SplashScreen(),
     );
   }
 }
-

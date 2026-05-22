@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vehicle/Drawer/drawer.dart';
 import 'package:vehicle/screens/vehicle_details_screen.dart';
 import 'package:vehicle/utils/colors.dart';
 
@@ -19,6 +20,15 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  String _selectedFilter = 'All';
+
+  final List<Map<String, dynamic>> _filterOptions = [
+    {'label': 'All', 'icon': Icons.apps},
+    {'label': 'Car', 'icon': Icons.directions_car},
+    {'label': 'Bike', 'icon': Icons.two_wheeler},
+    {'label': 'Scooter', 'icon': Icons.electric_scooter},
+  ];
+
   final CollectionReference _vehicleCollection = FirebaseFirestore.instance
       .collection('vehicle');
 
@@ -120,8 +130,96 @@ class _HomeScreenState extends State<HomeScreen> {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: AppColors.textPrimary, // ✅ FIXED
+                color: AppColors.textPrimary,
               ),
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          // ── Filter Chips ──
+          SizedBox(
+            height: 48,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              itemCount: _filterOptions.length,
+              separatorBuilder: (_, __) => const SizedBox(width: 10),
+              itemBuilder: (context, index) {
+                final option = _filterOptions[index];
+                final bool isSelected = _selectedFilter == option['label'];
+
+                return GestureDetector(
+                  onTap: () {
+                    setState(() => _selectedFilter = option['label']);
+                  },
+                  child: AnimatedScale(
+                    duration: const Duration(milliseconds: 200),
+                    scale: isSelected ? 1.05 : 1.0,
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 250),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        gradient: isSelected
+                            ? LinearGradient(
+                                colors: [
+                                  AppColors.primary,
+                                  AppColors.primary.withOpacity(0.8),
+                                ],
+                              )
+                            : null,
+                        color: isSelected ? null : Colors.white,
+                        borderRadius: BorderRadius.circular(25),
+                        border: Border.all(
+                          color: isSelected
+                              ? Colors.transparent
+                              : Colors.grey.shade300,
+                        ),
+                        boxShadow: [
+                          if (isSelected)
+                            BoxShadow(
+                              color: AppColors.primary.withOpacity(0.3),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
+                            )
+                          else
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.05),
+                              blurRadius: 6,
+                              offset: const Offset(0, 2),
+                            ),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            option['icon'] as IconData,
+                            size: 16,
+                            color: isSelected
+                                ? Colors.white
+                                : AppColors.textSecondary,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            option['label'],
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w600,
+                              color: isSelected
+                                  ? Colors.white
+                                  : AppColors.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
           ),
 
@@ -149,15 +247,34 @@ class _HomeScreenState extends State<HomeScreen> {
                   );
                 }
 
-                final docs = snapshot.data!.docs;
+                // ── Filter logic ──
+                final allDocs = snapshot.data!.docs;
+                final filteredDocs = _selectedFilter == 'All'
+                    ? allDocs
+                    : allDocs.where((doc) {
+                        final data = doc.data() as Map<String, dynamic>;
+                        return (data['vehicleType'] ?? '')
+                                .toString()
+                                .toLowerCase() ==
+                            _selectedFilter.toLowerCase();
+                      }).toList();
+
+                if (filteredDocs.isEmpty) {
+                  return Center(
+                    child: Text(
+                      "No ${_selectedFilter.toLowerCase()}s available",
+                      style: TextStyle(color: AppColors.textSecondary),
+                    ),
+                  );
+                }
 
                 return ListView.builder(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
-                  itemCount: docs.length,
+                  itemCount: filteredDocs.length,
                   itemBuilder: (context, index) {
                     final data = {
-                      ...docs[index].data() as Map<String, dynamic>,
-                      'vehicleId': docs[index].id, // ← ADD THIS
+                      ...filteredDocs[index].data() as Map<String, dynamic>,
+                      'vehicleId': filteredDocs[index].id,
                     };
                     return Material(
                       color: Colors.transparent,
@@ -185,6 +302,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
+      drawer: AppDrawer(name : widget.name),
     );
   }
 
@@ -396,7 +514,6 @@ class _HomeScreenState extends State<HomeScreen> {
             'availability': 'Available',
           }, SetOptions(merge: true));
         }
-
         // ✅ Wrap delete in try-catch in case doc was already removed
         try {
           await doc.reference.delete();

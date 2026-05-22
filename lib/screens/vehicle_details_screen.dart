@@ -131,6 +131,27 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
       'status': 'active',
     });
 
+    // 💰 Save to Payments collection
+    await db.collection('payments').add({
+      'bookingId': bookingRef.id,
+      'vehicleId': widget.data['vehicleId'] ?? widget.data['id'] ?? '',
+      'vehicleName': widget.data['vehicleName'],
+      'vehicleNumber': widget.data['vehicleNumber'],
+      'bookingType': bookingType,
+      'startDate': Timestamp.fromDate(bookingStart),
+      'endDate': Timestamp.fromDate(bookingEnd),
+      'amount': total,
+      'paymentId': response.paymentId,
+      'paymentMethod': 'Razorpay',
+      'withDriver': wantDriver,
+      'driverName': selectedDriverName ?? '',
+      'customerName': widget.name,
+      'customerEmail': widget.email,
+      'km': bookingType == "1day" ? kmController.text : '',
+      'paidAt': FieldValue.serverTimestamp(),
+      'status': 'paid',
+    });
+
     // 2️⃣ Mark driver as "onTrip" if one was selected
     if (wantDriver && selectedDriverId != null) {
       await _setDriverStatus(selectedDriverId!, 'onTrip');
