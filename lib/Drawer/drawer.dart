@@ -12,7 +12,10 @@ import '../utils/colors.dart';
 class AppDrawer extends StatefulWidget {
   final String name;
 
-  const AppDrawer({super.key, required this.name});
+  const AppDrawer({
+    super.key,
+    required this.name,
+  });
 
   @override
   State<AppDrawer> createState() => _AppDrawerState();
@@ -25,57 +28,107 @@ class _AppDrawerState extends State<AppDrawer> {
   Widget build(BuildContext context) {
     return Drawer(
       child: ListView(
+        padding: EdgeInsets.zero,
         children: [
+
+          // HEADER
           UserAccountsDrawerHeader(
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [AppColors.primary, AppColors.secondary],
+                colors: [
+                  AppColors.primary,
+                  AppColors.secondary,
+                ],
               ),
             ),
-            accountName: Text(widget.name),
+
+            accountName: Text(
+              widget.name,
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
             accountEmail: Text(user?.email ?? ""),
+
             currentAccountPicture: CircleAvatar(
               backgroundColor: Colors.white,
               child: Text(
-                widget.name.isNotEmpty ? widget.name[0].toUpperCase() : "",
-                style: const TextStyle(fontSize: 24, color: AppColors.primary),
+                widget.name.isNotEmpty
+                    ? widget.name[0].toUpperCase()
+                    : "",
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
+                ),
               ),
             ),
           ),
+
+          // HOME
           ListTile(
-            leading: Icon(Icons.home, color: AppColors.primary),
-            title: Text("Home"),
+            leading: const Icon(
+              Icons.home,
+              color: AppColors.primary,
+            ),
+            title: const Text("Home"),
             onTap: () {
               Navigator.pop(context);
             },
           ),
+
+          // PROFILE
           ListTile(
-            leading: Icon(Icons.person),
-            title: Text("Profile"),
-            onTap: () {
-                Navigator.pop(context);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const ProfileScreen()),
-                );
-            },
-          ),
-          ListTile(
-            leading: Icon(Icons.verified_user, color: AppColors.primary),
-            title: Text("Privacy Policy"),
+            leading: const Icon(
+              Icons.person,
+              color: AppColors.primary,
+            ),
+            title: const Text("Profile"),
             onTap: () {
               Navigator.pop(context);
+
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const PrivacyPolicyScreen()),
+                MaterialPageRoute(
+                  builder: (_) => ProfileScreen(
+                    name: widget.name,
+                    email: user?.email ?? "",
+                  ),
+                ),
               );
             },
           ),
+
+          // PRIVACY POLICY
           ListTile(
-            leading: Icon(Icons.description_sharp, color: AppColors.primary),
-            title: Text("Terms & Conditions"),
+            leading: const Icon(
+              Icons.verified_user,
+              color: AppColors.primary,
+            ),
+            title: const Text("Privacy Policy"),
             onTap: () {
               Navigator.pop(context);
+
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const PrivacyPolicyScreen(),
+                ),
+              );
+            },
+          ),
+
+          // TERMS & CONDITIONS
+          ListTile(
+            leading: const Icon(
+              Icons.description,
+              color: AppColors.primary,
+            ),
+            title: const Text("Terms & Conditions"),
+            onTap: () {
+              Navigator.pop(context);
+
               Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -84,23 +137,35 @@ class _AppDrawerState extends State<AppDrawer> {
               );
             },
           ),
+
+          // ABOUT US
           ListTile(
-            leading: Icon(Icons.contact_support_sharp),
-            title: Text("Contact Us"),
+            leading: const Icon(
+              Icons.info,
+              color: AppColors.primary,
+            ),
+            title: const Text("About Us"),
             onTap: () {
-              // Implement contact us functionality
               Navigator.pop(context);
+
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const AboutUsScreen()),
+                MaterialPageRoute(
+                  builder: (_) => const AboutUsScreen(),
+                ),
               );
             },
           ),
+
+          // LOGOUT
           ListTile(
-            leading: const Icon(Icons.logout, color: AppColors.primary),
-            title: const Text("Logout"),
+            leading: const Icon(
+              Icons.logout,
+              color: Colors.red,
+            ),
+            title: const Text("Logout",style: TextStyle(color: Colors.red),),
             onTap: () async {
-              _logout(context);
+              await _logout(context);
             },
           ),
         ],
@@ -108,14 +173,24 @@ class _AppDrawerState extends State<AppDrawer> {
     );
   }
 
-  void _logout(BuildContext context) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
+  Future<void> _logout(BuildContext context) async {
+
+    // Shared Preferences
+    SharedPreferences prefs =
+    await SharedPreferences.getInstance();
+
     await prefs.setBool('isLoggedIn', false);
 
+    // Firebase Logout
+    await FirebaseAuth.instance.signOut();
+
     if (!context.mounted) return;
+
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(builder: (_) => const LoginScreen()),
-      (route) => false,
+      MaterialPageRoute(
+        builder: (_) => const LoginScreen(),
+      ),
+          (route) => false,
     );
   }
 }

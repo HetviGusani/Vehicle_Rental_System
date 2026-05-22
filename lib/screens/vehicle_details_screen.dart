@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:vehicle/screens/homescreen.dart';
 import '../utils/colors.dart';
+import 'homescreen.dart';
 
 class VehicleDetailsScreen extends StatefulWidget {
   final Map<String, dynamic> data;

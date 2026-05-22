@@ -32,5 +32,9 @@
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
 	<string>1:700197468798:ios:eb8b498fbd8e8c9c67762f</string>
+	<key>CFBundleDisplayName</key>
+    <string>DriveHub</string>
+    <key>CFBundleName</key>
+    <string>DriveHub</string>
 </dict>
 </plist>

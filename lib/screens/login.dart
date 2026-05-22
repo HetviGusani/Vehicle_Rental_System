@@ -1,13 +1,13 @@
+import 'package:DriveHub/screens/signup.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:vehicle/screens/signup.dart';
-import 'package:vehicle/utils/colors.dart';
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
 
+import '../utils/colors.dart';
 import 'homescreen.dart';
 
 class LoginScreen extends StatefulWidget {
